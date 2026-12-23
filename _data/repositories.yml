@@ -1,14 +1,17 @@
-github_users:
-  - torvalds
-  - alshedivat
+# github_users:
+#   - torvalds
+#   - alshedivat
 
-repo_description_lines_max: 2
+repo_description_lines_max: 4
 
 github_repos:
-  - alshedivat/al-folio
-  - jekyll/jekyll
-  - twbs/bootstrap
-  - jquery/jquery
-  - FortAwesome/Font-Awesome
-  - mathjax/MathJax
-  - jpswalsh/academicons
+  - deolipankaj/progut
+  - deolipankaj/YOLO-SAM-video
+  - deolipankaj/Stone_Detection_MRCNN
+  - deolipankaj/COVID_19_Enterprise_data_Science
+  - deolipankaj/2D_Image_Processing
+  - deolipankaj/Digital_Image_Processing
+  - deolipankaj/3D_Computer_Vision_TU_KL
+  
+
+
