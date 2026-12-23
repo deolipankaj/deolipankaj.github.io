@@ -5,7 +5,7 @@
 repo_description_lines_max: 4
 
 github_repos:
-  - deolipankaj/progut
+  - deolipankaj/Sim2Real-Domain-Adaptation-with-Mean-Teacher
   - deolipankaj/YOLO-SAM-video
   - deolipankaj/Stone_Detection_MRCNN
   - deolipankaj/COVID_19_Enterprise_data_Science

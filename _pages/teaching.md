@@ -1,15 +1,24 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources for classes taught.
+title: Teaching
+description: Teaching and academic activities.
 nav: true
 nav_order: 6
-calendar: true
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
+# Autonomous Mobile Robots 
+[Autonomous Mobile Robots](https://rrlab.cs.rptu.de/en/teaching)
 
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
+**Role:** Teaching Assistant
 
-{% include courses.liquid %}
+**Institution:** RPTU Kaiserslautern-Landau, Germany
+
+**Period:** 2022 – Present
+
+
+## Student Mentoring
+
+Alongside my teaching activities, I supervise student theses, seminars and research projects in robotics, computer vision and machine learning.
+
+Further details are mentioned on [Supervision page](/supervision/).

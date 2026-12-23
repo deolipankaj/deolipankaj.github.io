@@ -1,0 +1,99 @@
+{% comment %}
+  Unified education entry renderer for both RenderCV and JSONResume formats
+  Handles both:
+  - RenderCV: institution, area, studyType (or degree), start_date, end_date, location, courses, highlights
+  - JSONResume: institution, area, studyType, startDate, endDate, location, courses, highlights
+{% endcomment %}
+
+<style>
+  .cv-clean-entry { align-items: start; }
+  @media (min-width: 768px) {
+    .cv-clean-entry { grid-template-columns: 9rem minmax(0, 1fr) !important; column-gap: 1rem !important; }
+  }
+  li.list-group-item:has(> .cv-clean-entry)::marker { content: ""; }
+  li.list-group-item:has(> .cv-clean-entry)::before { content: none !important; }
+</style>
+
+<ul class="card-text font-weight-light list-group list-group-flush" style="list-style: none !important;">
+  {% for entry in entries %}
+    <li class="list-group-item" style="list-style: none !important; display: block;">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem;" class="cv-clean-entry">
+        <div class="cv-clean-date" style="min-width: 0;">
+          {% comment %} `capture` keeps the surrounding whitespace, so strip before testing for emptiness {% endcomment %}
+          {% capture start_date %}
+            {% if entry.start_date %}{{ entry.start_date }}{% elsif entry.startDate %}{{ entry.startDate }}{% endif %}
+          {% endcapture %}
+          {% assign start_date = start_date | strip %}
+          {% capture end_date %}
+            {% if entry.end_date %}{{ entry.end_date }}{% elsif entry.endDate %}{{ entry.endDate }}{% endif %}
+          {% endcapture %}
+          {% assign end_date = end_date | strip %}
+
+          {% if start_date != '' %}
+            {% assign startDate = start_date %}
+            {% if start_date.size == 7 %}
+              {% assign startDate = start_date | append: '-01' | date: '%b %Y' %}
+            {% elsif start_date.size == 10 %}
+              {% assign startDate = start_date | date: '%b %Y' %}
+            {% endif %}
+            {% assign endDate = end_date | default: 'Present' %}
+            {% if end_date.size == 7 and end_date != 'present' %}
+              {% assign endDate = end_date | append: '-01' | date: '%b %Y' %}
+            {% elsif end_date.size == 10 %}
+              {% assign endDate = end_date | date: '%b %Y' %}
+            {% endif %}
+            {% assign date = startDate | append: ' - ' | append: endDate %}
+          {% else %}
+            {% assign date = null %}
+          {% endif %}
+
+          {% if date %}
+            <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="white-space: normal; line-height: 1.4; max-width: 100%;">{{ date }}</span>
+          {% endif %}
+          {% assign location = entry.location | default: '' | strip %}
+          {% if location != '' %}
+            <p class="location" style="white-space: normal; overflow-wrap: anywhere; line-height: 1.4; margin: 0.35rem 0 0;">
+              <i class="fa-solid fa-location-dot iconlocation"></i> {{ location }}
+            </p>
+          {% endif %}
+        </div>
+        <div style="min-width: 0;">
+          {% capture study_type %}
+            {% if entry.studyType %}{{ entry.studyType }}{% elsif entry.degree %}{{ entry.degree }}{% endif %}
+          {% endcapture %}
+
+          {% if entry.url %}
+            <h6 class="title font-weight-bold">
+              <a href="{{ entry.url }}">{{ study_type }}</a>
+            </h6>
+          {% elsif study_type != '' %}
+            <h6 class="title font-weight-bold">{{ study_type }}</h6>
+          {% endif %}
+
+          {% if entry.institution %}
+            <h6 style="font-size: 0.95rem">{{ entry.institution }}</h6>
+          {% endif %}
+
+          {% if entry.area %}
+            <h6 style="font-size: 0.95rem; font-style: italic">{{ entry.area }}</h6>
+          {% endif %}
+
+          {% if entry.courses or entry.highlights %}
+            <ul class="items" style="padding-left: 1.1rem;">
+              {% for item in entry.courses %}
+                <li>
+                  <span class="item">{{ item }}</span>
+                </li>
+              {% endfor %}
+              {% for item in entry.highlights %}
+                <li>
+                  <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
